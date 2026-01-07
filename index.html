@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShiftMaster - Professional Scheduler</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>📅 ShiftMaster</h2>
+                <div class="role-switch">
+                    <small>Mode Tampilan:</small>
+                    <select id="role-select" onchange="gantiRole()">
+                        <option value="admin">Admin (HR)</option>
+                        <option value="karyawan">Karyawan</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="admin-panel" id="admin-panel">
+                <div class="form-group">
+                    <h3>👥 Tambah Karyawan</h3>
+                    <input type="text" id="nama-karyawan" placeholder="Nama Lengkap">
+                    <input type="text" id="posisi-karyawan" placeholder="Posisi (mis: Barista)">
+                    <button onclick="tambahKaryawan()" class="btn-primary">Simpan Karyawan</button>
+                </div>
+
+                <hr>
+
+                <div class="form-group">
+                    <h3>⏰ Buat Shift Baru</h3>
+                    <select id="pilih-karyawan">
+                        <option value="">-- Pilih Karyawan --</option>
+                    </select>
+                    <div class="row">
+                        <input type="date" id="tanggal-shift">
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <label>Masuk</label>
+                            <input type="time" id="jam-masuk">
+                        </div>
+                        <div class="col">
+                            <label>Keluar</label>
+                            <input type="time" id="jam-keluar">
+                        </div>
+                    </div>
+                    <button onclick="tambahJadwal()" class="btn-success">Simpan Jadwal</button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content">
+            <div class="header">
+                <h1>Jadwal Operasional</h1>
+                <div class="filter-box">
+                    <input type="date" id="filter-tanggal" onchange="renderJadwal()">
+                    <select id="filter-karyawan" onchange="renderJadwal()">
+                        <option value="all">Semua Karyawan</option>
+                        </select>
+                </div>
+            </div>
+
+            <div id="alert-box" class="alert hidden"></div>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <span id="total-karyawan">0</span>
+                    <small>Total Karyawan</small>
+                </div>
+                <div class="stat-card">
+                    <span id="total-shift">0</span>
+                    <small>Shift Minggu Ini</small>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="tabel-jadwal">
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Karyawan</th>
+                            <th>Posisi</th>
+                            <th>Shift (Jam)</th>
+                            <th>Durasi</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="list-jadwal">
+                        </tbody>
+                </table>
+                <div id="empty-state" class="empty-state hidden">
+                    Belum ada jadwal yang dibuat.
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
